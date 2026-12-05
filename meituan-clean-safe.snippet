@@ -1,0 +1,29 @@
+#!name = 美团净化（低干扰版）
+#!desc = 仅处理美团响应体，不拦截 HTTPDNS、IP 或业务网络请求；基于 ZenmoFeiShi MT.js，适配性需实测
+#!author = lailetijian-prog
+
+# 首页底部 Tab
+^https?:\\/\\/apimobile\\.meituan\\.com\\/aggroup\\/indexTab url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+
+# 购物页、个人中心信息流
+^https?:\\/\\/feedguess\\.meituan\\.com\\/lycoris\\/scene\\/(gwc_feed1_2265|personalcenter_2154)(\\?|$) url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+
+# 我的页面
+^https?:\\/\\/mt-personalcenter\\.meituan\\.com\\/usercenter\\/display url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+
+# 搜索默认热词
+^https?:\\/\\/apimobile\\.meituan\\.com\\/group\\/v1\\/deal\\/searchpage\\/defaultword url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+
+# 搜索热词推荐
+^https?:\\/\\/apimobile\\.meituan\\.com\\/group\\/v1\\/deal\\/searchpage\\/hotword\\/city\\/divide\\/hotrecommend\\/ url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+
+# 小团 AI 配置
+^https?:\\/\\/assistify\\.meituan\\.com\\/assistant\\/getAppClientHornConfig url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+
+# 购物车入口
+^https?:\\/\\/mop\\.meituan\\.com\\/mop\\/entry\\/shoppingCartEntry url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+
+# 开屏图片
+^https?:\\/\\/mop\\.meituan\\.com\\/api\\/entryModule\\/startupPicture url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+
+hostname = apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com
