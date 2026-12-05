@@ -1,5 +1,5 @@
 #!name = 美团净化（低干扰版）
-#!desc = Quantumult X 专用｜保留页面净化，HTTPDNS 直连，不使用大范围 REJECT
+#!desc = Quantumult X 专用｜保留页面净化，HTTPDNS 与专用查询地址直连，不使用大范围 REJECT
 #!author = ChatGPT
 
 # 网络稳定性优先：美团 HTTPDNS 相关域名直连
@@ -9,6 +9,7 @@ host, httpdnsmultiapi.meituan.com, direct
 host, httpdnsmultiapivip.meituan.com, direct
 host, dnspod.meituan.httpdns.qcloud.com, direct
 host, dnspod.meituan.httpdns.start.qcloud.com, direct
+ip-cidr, 103.37.155.60/32, direct
 
 # 美团响应体净化：只改返回内容，不拦截业务接口
 ^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
