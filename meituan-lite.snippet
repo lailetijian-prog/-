@@ -1,0 +1,25 @@
+#!name = 美团净化（低干扰版）
+#!desc = 基于 ZenmoFeiShi 原版；保留 8 条 JS 净化，移除 HTTPDNS、IP-CIDR 和 fetch 拦截，优先保证联网
+#!author = lailetijian-prog
+#!update = 2026.12.05
+
+# 广告统计与推广域名拦截（保留原版）
+host, shark-mt.meituan.com, reject
+host, shark-default.meituan.com, reject
+host, shark-dp.meituan.com, reject
+host, shark-ps.meituan.com, reject
+host, shark-wm.sankuai.com, reject
+host, shark.dianping.com, reject
+host-wildcard, mquic-*.meituan.com, reject
+
+# 页面净化脚本（沿用原作者 MT.js）
+^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$) url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\/ url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+
+hostname = apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com
