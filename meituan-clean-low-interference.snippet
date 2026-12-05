@@ -1,0 +1,25 @@
+#!name = 美团净化（低干扰版）
+#!desc = Quantumult X 专用｜保留页面净化，HTTPDNS 直连，不使用大范围 REJECT
+#!author = ChatGPT
+#!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Meituan.png
+
+# ===== 网络稳定性优先：美团 HTTPDNS 相关域名直连 =====
+host, httpdns.meituan.com, direct
+host, httpdnsvip.meituan.com, direct
+host, httpdnsmultiapi.meituan.com, direct
+host, httpdnsmultiapivip.meituan.com, direct
+host, dnspod.meituan.httpdns.qcloud.com, direct
+host, dnspod.meituan.httpdns.start.qcloud.com, direct
+
+# ===== 美团响应体净化：不拦截接口，只修改返回内容 =====
+^https?:\\/\\/apimobile\\.meituan\\.com\\/aggroup\\/indexTab url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\\/\\/feedguess\\.meituan\\.com\\/lycoris\\/scene\\/(gwc_feed1_2265|personalcenter_2154)(\\?|$) url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\\/\\/mt-personalcenter\\.meituan\\.com\\/usercenter\\/display url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\\/\\/apimobile\\.meituan\\.com\\/group\\/v1\\/deal\\/searchpage\\/defaultword url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\\/\\/apimobile\\.meituan\\.com\\/group\\/v1\\/deal\\/searchpage\\/hotword\\/city\\/divide\\/hotrecommend\\/ url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\\/\\/assistify\\.meituan\\.com\\/assistant\\/getAppClientHornConfig url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\\/\\/mop\\.meituan\\.com\\/mop\\/entry\\/shoppingCartEntry url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+^https?:\\/\\/mop\\.meituan\\.com\\/api\\/entryModule\\/startupPicture url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js
+
+# ===== 仅对需要响应体改写的域名启用 MitM =====
+hostname = apimobile.meituan.com, feedguess.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, mop.meituan.com
