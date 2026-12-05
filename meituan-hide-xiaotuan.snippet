@@ -1,0 +1,7 @@
+#!name = 美团隐藏小团入口（12.70测试版）
+#!desc = 仅处理首页 indexTab 响应体，递归查找并移除 tabName=xiaotuan；不拦截网络请求
+#!author = lailetijian-prog
+
+^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab url script-response-body https://raw.githubusercontent.com/lailetijian-prog/-/main/meituan-tab-clean.js
+
+hostname = apimobile.meituan.com
